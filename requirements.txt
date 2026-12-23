@@ -1,0 +1,6 @@
+Flask>=3.0
+webauthn>=2.1
+cryptography>=42.0
+qrcode[pil]>=7.4
+opencv-python-headless>=4.9
+numpy>=1.26

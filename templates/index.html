@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encrypted QR Code Generator with Fingerprint Authentication</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<nav><b>🔐 SecureQR</b><div>
+<a data-t="home">Home</a><a data-t="register">Register</a><a data-t="encrypt">Encrypt &amp; QR</a>
+<a data-t="scan">Scan &amp; Decrypt</a><a data-t="about">Project Info</a></div></nav>
+<div id="toast" hidden></div>
+<main>
+<section id="home">
+ <div class="hero"><div class="shield">🛡️</div>
+ <h1>Encrypted QR Code Generator<br>with Fingerprint Authentication</h1>
+ <p>Share confidential messages securely using <b>AES-128 encryption</b>, <b>QR codes</b> and
+ <b>sender fingerprint authentication</b> (WebAuthn). The QR code never contains the original message.</p>
+ <button class="btn" onclick="show('register')">Get Started</button></div>
+ <div class="grid">
+  <div class="card">🧑‍💻<h3>1. Register</h3><p>Enroll sender &amp; fingerprint</p></div>
+  <div class="card">🔒<h3>2. Encrypt</h3><p>AES-128-GCM encryption</p></div>
+  <div class="card">▦<h3>3. QR Code</h3><p>Generate &amp; download</p></div>
+  <div class="card">📷<h3>4. Scan</h3><p>Upload or camera (OpenCV)</p></div>
+  <div class="card">🖐️<h3>5. Authenticate</h3><p>Sender fingerprint check</p></div>
+  <div class="card">🔓<h3>6. Decrypt</h3><p>Reveal after approval</p></div>
+ </div>
+</section>
+
+<section id="register" hidden><h2>🧑‍💻 Sender Registration</h2>
+ <form id="regForm" class="card form">
+  <label>Full Name<input id="rName" required minlength="2" placeholder="e.g. Phanindra"></label>
+  <label>Email<input id="rEmail" type="email" required placeholder="you@example.com"></label>
+  <p class="hint">Clicking register opens your device fingerprint / Windows Hello / Touch ID prompt.</p>
+  <button class="btn">🖐️ Register with Fingerprint</button></form>
+ <h3>Registered Senders</h3><div id="senderList" class="card">Loading…</div>
+</section>
+
+<section id="encrypt" hidden><h2>🔒 Message Encryption &amp; QR Generation</h2>
+ <form id="encForm" class="card form">
+  <label>Sender<select id="eSender" required></select></label>
+  <label>Confidential Message <span id="cnt" class="hint">0/250</span>
+  <textarea id="eMsg" rows="5" maxlength="250" required placeholder="Type secret message…"></textarea></label>
+  <button class="btn">🔐 Encrypt &amp; Generate QR</button></form>
+ <div id="encOut" class="card" hidden style="text-align:center">
+  <img id="qrImg" alt="QR" style="max-width:280px;width:100%;background:#fff;padding:8px;border-radius:8px">
+  <p class="hint">Ciphertext (Base64):</p><code id="ctBox"></code><br><br>
+  <a id="dl" class="btn" download="encrypted_qr.png">⬇ Download QR Code</a></div>
+</section>
+
+<section id="scan" hidden><h2>📷 QR Scanner &amp; Decryption</h2>
+ <div class="card form">
+  <label>Upload QR image<input type="file" id="qrFile" accept="image/*"></label>
+  <div><button class="btn alt" id="camBtn">📷 Use Camera</button>
+  <button class="btn alt" id="capBtn" hidden>Capture &amp; Scan</button></div>
+  <video id="vid" autoplay playsinline hidden></video><canvas id="cv" hidden></canvas></div>
+ <div id="status" class="card" hidden>
+  <p>QR status: <span id="s1" class="badge"></span></p>
+  <p>Sender: <b id="sName"></b> &nbsp; Authentication: <span id="s2" class="badge wait">Pending</span></p>
+  <button class="btn" id="authBtn">🖐️ Authenticate Sender Fingerprint</button>
+  <div id="result" hidden><h3>🔓 Decrypted Message</h3><div id="plain" class="plain"></div></div></div>
+</section>
+
+<section id="about" hidden><h2>📘 Project Information</h2>
+ <div class="card"><h3>Workflow</h3><div class="flow" id="flow"></div></div>
+ <div class="card"><h3>Technology</h3><p>Frontend: HTML, CSS, JavaScript · Backend: Python Flask · Encryption: AES-128-GCM
+ (cryptography) · QR: qrcode · Scanning: OpenCV · Authentication: WebAuthn (device biometrics) · DB: SQLite</p>
+ <h3>Security Notes</h3><p>• QR holds only ciphertext + message ID. • The AES key is derived on the server and never
+ leaves it. • Decryption happens only after the sender's WebAuthn fingerprint assertion is verified. • GCM detects tampering.</p></div>
+</section>
+</main>
+<footer>Mini Project · Encrypted QR Code Generator with Fingerprint Authentication</footer>
+<script src="/static/app.js"></script></body></html>
